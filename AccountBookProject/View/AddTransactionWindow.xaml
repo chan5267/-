@@ -1,0 +1,134 @@
+﻿<Window x:Class="AccountBookProject.View.AddTransactionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="거래 입력"
+        Width="430"
+        Height="430"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="45"/>
+            <RowDefinition Height="45"/>
+            <RowDefinition Height="45"/>
+            <RowDefinition Height="45"/>
+            <RowDefinition Height="45"/>
+            <RowDefinition Height="80"/>
+            <RowDefinition Height="55"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="110"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Label Grid.Row="0"
+               Grid.Column="0"
+               Content="거래 구분"
+               FontSize="14"
+               VerticalAlignment="Center"/>
+        <ComboBox Grid.Row="0"
+                  Grid.Column="1"
+                  x:Name="cbType"
+                  ItemsSource="{Binding TypeList}"
+                  SelectedItem="{Binding TransactionType, Mode=TwoWay}"
+                  Width="240"
+                  Height="32"
+                  Padding="5"
+                  FontSize="14"
+                  SelectionChanged="cbType_SelectionChanged"/>
+
+        <Label Grid.Row="1"
+               Grid.Column="0"
+               Content="금액"
+               FontSize="14"
+               VerticalAlignment="Center"/>
+        <TextBox Grid.Row="1"
+                 Grid.Column="1"
+                 x:Name="txtAmount"
+                 Text="{Binding AmountText, UpdateSourceTrigger=PropertyChanged}"
+                 Width="240"
+                 Height="32"
+                 Padding="5"
+                 FontSize="14"/>
+
+        <Label Grid.Row="2"
+               Grid.Column="0"
+               Content="날짜"
+               FontSize="14"
+               VerticalAlignment="Center"/>
+        <DatePicker Grid.Row="2"
+                    Grid.Column="1"
+                    x:Name="dpDate"
+                    SelectedDate="{Binding SelectedDate, Mode=TwoWay}"
+                    Width="240"
+                    Height="32"
+                    FontSize="14"/>
+
+        <Label Grid.Row="3"
+               Grid.Column="0"
+               Content="카테고리"
+               FontSize="14"
+               VerticalAlignment="Center"/>
+        <ComboBox Grid.Row="3"
+                  Grid.Column="1"
+                  x:Name="cbCategory"
+                  ItemsSource="{Binding CategoryList}"
+                  SelectedItem="{Binding CategoryName, Mode=TwoWay}"
+                  Width="240"
+                  Height="32"
+                  Padding="5"
+                  FontSize="14"/>
+
+        <Label Grid.Row="4"
+               Grid.Column="0"
+               Content="{Binding DetailLabel}"
+               FontSize="14"
+               VerticalAlignment="Center"/>
+        <ComboBox Grid.Row="4"
+                  Grid.Column="1"
+                  x:Name="cbDetail"
+                  ItemsSource="{Binding DetailTypeList}"
+                  SelectedItem="{Binding DetailType, Mode=TwoWay}"
+                  Width="240"
+                  Height="32"
+                  Padding="5"
+                  FontSize="14"/>
+
+        <Label Grid.Row="5"
+               Grid.Column="0"
+               Content="메모"
+               FontSize="14"
+               VerticalAlignment="Top"
+               Margin="0,5,0,0"/>
+        <TextBox Grid.Row="5"
+                 Grid.Column="1"
+                 x:Name="txtMemo"
+                 Text="{Binding Memo, UpdateSourceTrigger=PropertyChanged}"
+                 Width="240"
+                 Height="65"
+                 Padding="5"
+                 FontSize="14"
+                 TextWrapping="Wrap"
+                 AcceptsReturn="True"/>
+
+        <StackPanel Grid.Row="6"
+                    Grid.ColumnSpan="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+            <Button x:Name="btnSave"
+                    Content="저장"
+                    Width="90"
+                    Height="35"
+                    Margin="5"
+                    Click="btnSave_Click"/>
+            <Button x:Name="btnCancel"
+                    Content="취소"
+                    Width="90"
+                    Height="35"
+                    Margin="5"
+                    Click="btnCancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

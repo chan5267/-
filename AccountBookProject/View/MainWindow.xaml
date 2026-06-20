@@ -1,0 +1,186 @@
+﻿<Window x:Class="AccountBookProject.View.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="대학생 자취생 가계부"
+        Width="950"
+        Height="620"
+        WindowStartupLocation="CenterScreen"
+        Closing="Window_Closing">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="55"/>
+            <RowDefinition Height="80"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="65"/>
+        </Grid.RowDefinitions>
+
+        <!-- 상단 필터 영역 -->
+        <StackPanel Grid.Row="0"
+                    Orientation="Horizontal"
+                    VerticalAlignment="Center">
+            <Label Content="월 선택"
+                   Width="70"
+                   Height="32"
+                   FontSize="14"/>
+            <ComboBox x:Name="cbMonth"
+                      ItemsSource="{Binding MonthList}"
+                      SelectedItem="{Binding SelectedMonth, Mode=TwoWay}"
+                      Width="130"
+                      Height="32"
+                      Margin="0,0,15,0"
+                      Padding="5"
+                      FontSize="14"
+                      SelectionChanged="cbMonth_SelectionChanged"/>
+
+            <Label Content="카테고리"
+                   Width="80"
+                   Height="32"
+                   FontSize="14"/>
+            <ComboBox x:Name="cbCategory"
+                      ItemsSource="{Binding CategoryList}"
+                      SelectedItem="{Binding SelectedCategory, Mode=TwoWay}"
+                      Width="130"
+                      Height="32"
+                      Margin="0,0,15,0"
+                      Padding="5"
+                      FontSize="14"
+                      SelectionChanged="cbCategory_SelectionChanged"/>
+
+            <TextBlock Text="※ 월과 카테고리를 선택하면 거래 내역과 요약 금액이 바뀝니다."
+                       VerticalAlignment="Center"
+                       FontSize="13"
+                       Foreground="Gray"/>
+        </StackPanel>
+
+        <!-- 요약 영역 -->
+        <Grid Grid.Row="1" Margin="0,5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" BorderBrush="LightGray" BorderThickness="1" Margin="5" Padding="10">
+                <TextBlock Text="{Binding TotalIncome, StringFormat=총수입: {0:N0}원}"
+                           FontSize="18"
+                           FontWeight="Bold"
+                           VerticalAlignment="Center"
+                           TextAlignment="Center"/>
+            </Border>
+
+            <Border Grid.Column="1" BorderBrush="LightGray" BorderThickness="1" Margin="5" Padding="10">
+                <TextBlock Text="{Binding TotalExpense, StringFormat=총지출: {0:N0}원}"
+                           FontSize="18"
+                           FontWeight="Bold"
+                           VerticalAlignment="Center"
+                           TextAlignment="Center"/>
+            </Border>
+
+            <Border Grid.Column="2" BorderBrush="LightGray" BorderThickness="1" Margin="5" Padding="10">
+                <TextBlock Text="{Binding Balance, StringFormat=잔액: {0:N0}원}"
+                           FontSize="18"
+                           FontWeight="Bold"
+                           VerticalAlignment="Center"
+                           TextAlignment="Center"/>
+            </Border>
+
+            <Border Grid.Column="3" BorderBrush="LightGray" BorderThickness="1" Margin="5" Padding="10">
+                <TextBlock Text="{Binding BudgetStatus}"
+                           FontSize="17"
+                           FontWeight="Bold"
+                           VerticalAlignment="Center"
+                           TextAlignment="Center"
+                           TextWrapping="Wrap"/>
+            </Border>
+        </Grid>
+
+        <!-- 거래 내역 ListView -->
+        <ListView Grid.Row="2"
+                  x:Name="lvTransactions"
+                  ItemsSource="{Binding TransactionList}"
+                  SelectedItem="{Binding SelectedTransaction, Mode=TwoWay}"
+                  Margin="5"
+                  FontSize="14">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="날짜"
+                                    Width="130"
+                                    DisplayMemberBinding="{Binding Date, StringFormat={}{0:yyyy-MM-dd}}"/>
+                    <GridViewColumn Header="구분"
+                                    Width="90"
+                                    DisplayMemberBinding="{Binding TransactionType}"/>
+                    <GridViewColumn Header="금액"
+                                    Width="130"
+                                    DisplayMemberBinding="{Binding Amount, StringFormat={}{0:N0}원}"/>
+                    <GridViewColumn Header="카테고리"
+                                    Width="120"
+                                    DisplayMemberBinding="{Binding CategoryName}"/>
+                    <GridViewColumn Header="메모"
+                                    Width="420"
+                                    DisplayMemberBinding="{Binding Memo}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+        <!-- 하단 버튼 영역 -->
+        <WrapPanel Grid.Row="3"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center">
+            <Button x:Name="btnAddIncome"
+                    Content="수입추가"
+                    Width="90"
+                    Height="35"
+                    Margin="4"
+                    Click="btnAddIncome_Click"/>
+            <Button x:Name="btnAddExpense"
+                    Content="지출추가"
+                    Width="90"
+                    Height="35"
+                    Margin="4"
+                    Click="btnAddExpense_Click"/>
+            <Button x:Name="btnEdit"
+                    Content="수정"
+                    Width="75"
+                    Height="35"
+                    Margin="4"
+                    Click="btnEdit_Click"/>
+            <Button x:Name="btnDelete"
+                    Content="삭제"
+                    Width="75"
+                    Height="35"
+                    Margin="4"
+                    Click="btnDelete_Click"/>
+            <Button x:Name="btnStatistics"
+                    Content="통계보기"
+                    Width="90"
+                    Height="35"
+                    Margin="4"
+                    Click="btnStatistics_Click"/>
+            <Button x:Name="btnBudget"
+                    Content="예산설정"
+                    Width="90"
+                    Height="35"
+                    Margin="4"
+                    Click="btnBudget_Click"/>
+            <Button x:Name="btnSave"
+                    Content="저장"
+                    Width="75"
+                    Height="35"
+                    Margin="4"
+                    Click="btnSave_Click"/>
+            <Button x:Name="btnLoad"
+                    Content="불러오기"
+                    Width="90"
+                    Height="35"
+                    Margin="4"
+                    Click="btnLoad_Click"/>
+            <Button x:Name="btnExit"
+                    Content="종료"
+                    Width="75"
+                    Height="35"
+                    Margin="4"
+                    Click="btnExit_Click"/>
+        </WrapPanel>
+    </Grid>
+</Window>
